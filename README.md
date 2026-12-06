@@ -80,17 +80,17 @@ Field·Stack 탭에서 태그를 눌렀을 때의 흐름은 다음과 같습니�
 | 구분 | 요청 조건 | 예상 결과 | 실제 결과 |
 |---|---|---|---|
 | 정상1 | Field 탭에서 Web 클릭 | Kiyomizu, Uji 2장. Field 줄에 Web 표시 | 동일 |
-| 정상2 | Field 탭에서 Desktop 클릭 → Stack 탭에서 Oracle 클릭 | Nanzenji 1장 (Desktop이면서 Oracle) | 동일 |
-| 정상3 | Sort에서 Newest 클릭 | Uji(진행 중), Zoshicho, Nanzenji, Kiyomizu, La Giralda, Montserrat 순서 | 동일 |
-| 정상4 | Sort에서 Oldest 클릭 | La Giralda, Montserrat, Kiyomizu, Nanzenji, Zoshicho, Uji 순서 (진행 중인 Uji가 맨 뒤) | 동일 |
+| 정상2 | Field 탭에서 Desktop 클릭 <br> → Stack 탭에서 Oracle 클릭 | Nanzenji 1장 (Desktop이면서 Oracle) | 동일 |
+| 정상3 | Sort에서 Newest 클릭 | Uji(진행중), Zoshicho, Nanzenji, Kiyomizu, La Giralda, Montserrat 순서 | 동일 |
+| 정상4 | Sort에서 Oldest 클릭 | La Giralda, Montserrat, Kiyomizu, Nanzenji, Zoshicho, Uji(진행중) 순서 | 동일 |
 | 경계1 | Stack 탭에서 MySQL 클릭 | 카드 없이 "Nothing matches this filter." 표시 | 동일 |
 | 경계2 | 첫 카드(La Giralda)를 눌러 연 뒤 ← 키 | 첫 장 유지, ‹ 버튼이 흐려짐 | 동일 |
 | 경계3 | 마지막 카드(Uji)를 눌러 연 뒤 → 키 | 마지막 장 유지, › 버튼이 흐려짐 | 동일 |
-| 예외1 | 콘솔에서 `itemFilter.toggle('field', 'Mobile')` 실행 | "field 에 허용되지 않은 값이다: Mobile" 오류. 이어서 `itemFilter.selected('field')` 실행 시 빈 배열 | 동일 |
-| 예외2 | `project_data.js`에 `start: '2025-03'`, `end: '2025-01'`인 프로젝트를 추가하고 새로 고침 | 그 프로젝트만 빠지고 카드 6장 유지. 콘솔에 "end(2025-01) 가 start(2025-03) 보다 빠르다" 경고 | 동일 |
+| 예외1 | 콘솔에 `itemFilter.toggle('field', 'Mobile')` 실행 | "field 에 허용되지 않은 값이다: Mobile" 오류. <br> 이어서 `itemFilter.selected('field')` 실행 시 빈 배열 | 동일 |
+| 예외2 | `project_data.js`에 `start: '2025-03'`, `end: '2025-01'` <br> 인 프로젝트를 추가하고 새로 고침 | 그 프로젝트만 빠지고 카드 6장 유지. <br> 콘솔에 "end(2025-01) 가 start(2025-03) 보다 빠르다" 경고 | 동일 |
 | 상태유지1 | Field 탭에서 Web 클릭 → Stack 탭으로 전환 | 카드는 Kiyomizu, Uji 2장 그대로, Field 줄의 Web 유지 | 동일 |
-| 상태유지2 | 여러 필터와 정렬을 바꾼 뒤 Field·Stack 줄의 태그를 모두 × 로 해제하고 Sort를 Default로 | 처음과 같은 6장, 같은 순서. 콘솔의 `projectList.all().length` 는 6 | 동일 |
-| 확장1 | `project_data.js`의 `TAG_OPTIONS`에 분야 Game, 기술 C#·Unity·TypeScript·React를 추가하고 Zoshicho, Uji 두 프로젝트를 등록 | 탭 상자에 새 버튼이 생기고, Field 탭의 Game을 누르면 Zoshicho 1장. 다른 파일 수정 없음 | 동일 |
+| 상태유지2 | 여러 필터와 정렬을 바꾼 뒤 Field·Stack 줄의 태그를 <br> 모두 × 로 해제하고 Sort를 Default로 | 처음과 같은 6장, 같은 순서. <br> 콘솔의 `projectList.all().length` 는 6 | 동일 |
+| 확장1 | `project_data.js`의 `TAG_OPTIONS`에 <br> 분야 Game, 기술 C#·Unity·TypeScript·React를 <br> 추가하고 Zoshicho, Uji 두 프로젝트를 등록 | 탭 상자에 새 버튼이 생기고, <br> Field 탭의 Game을 누르면 Zoshicho 1장. 다른 파일 수정 없음 | 동일 |
 
 <br>
 
