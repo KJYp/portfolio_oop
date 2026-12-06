@@ -5,7 +5,7 @@
 
 ### 실행 방법
 
-깃헙에서 파일을 다운로드 받아 before_oop (개선 전 코드) 폴더 또는 after_oop (개선 후 코드) 폴더 안의 `index.html`을 브라우저로 엽니다.\
+깃헙에서 파일을 다운로드 받아 before_oop (개선 전 코드) 폴더 또는 after_oop (개선 후 코드) 폴더 안의 `index.html`을 브라우저로 엽니다.
 별도의 설치나 빌드는 요구되지 않습니다.
 
 ## 1. 어떤 기능을 왜 개선했는가?
@@ -25,17 +25,17 @@
 
 | 객체 (파일) | 관리하는 정보 | 책임 |
 |---|---|---|
-| `ProjectItem` (project_item.js) | 제목, 설명, 분야, 기술, 기간, 이미지, 저장소 주소 | 정보의 규칙 검사, 기간 문구와 정렬 기준 제공 |
-| `ProjectList` (project_list.js) | 프로젝트 원본 목록 | 등록 요청 수락·거부, 조건에 맞는 목록 반환 |
-| `ItemFilter` (item_filter.js) | 고른 분야·기술, 정렬 순서 | 조건 변경, 프로젝트가 조건에 맞는지 판단, 정렬 |
-| `TabsFilter` (tabs_filter.js) | 열려 있는 탭 | 탭 전환, 태그 버튼 표시 |
-| `ProjectGrid` (project_grid.js) | 없음. 단순 카드 표시용 | 받은 목록을 카드로 표시 |
-| `ImagePopup` (image_popup.js) | 넘겨 볼 목록, 현재 번호 | 열기, 이전, 다음, 닫기 |
+| `ProjectItem` <br> (project_item.js) | 제목, 설명, 분야, 기술, 기간, 이미지, 저장소 주소 | 정보의 규칙 검사, 기간 문구와 정렬 기준 제공 |
+| `ProjectList` <br>  (project_list.js) | 프로젝트 원본 목록 | 등록 요청 수락·거부, 조건에 맞는 목록 반환 |
+| `ItemFilter` <br>  (item_filter.js) | 고른 분야·기술, 정렬 순서 | 조건 변경, 프로젝트가 조건에 맞는지 판단, 정렬 |
+| `TabsFilter` <br>  (tabs_filter.js) | 열려 있는 탭 | 탭 전환, 태그 버튼 표시 |
+| `ProjectGrid` <br>  (project_grid.js) | 없음. 단순 카드 표시용 | 받은 목록을 카드로 표시 |
+| `ImagePopup` <br>  (image_popup.js) | 넘겨 볼 목록, 현재 번호 | 열기, 이전, 다음, 닫기 |
 
 <br>
 
 ---
-Field·Stack 탭에서 태그를 눌렀을 때의 흐름입니다.
+Field·Stack 탭에서 태그를 눌렀을 때의 흐름은 다음과 같습니다.
 
 1. `TabsFilter`가 클릭을 받아 `ItemFilter`에게 태그를 켜 달라고 요청합니다.
 2. `ItemFilter`가 허용 목록에 있는 값인지 확인하고 조건에 추가합니다.
@@ -77,20 +77,20 @@ Field·Stack 탭에서 태그를 눌렀을 때의 흐름입니다.
 
 처음 화면의 카드 순서: La Giralda, Montserrat, Kiyomizu, Nanzenji, Zoshicho, Uji (6장)
 
-| 번호 | 구분 | 요청 조건 | 예상 결과 | 실제 결과 |
-|---|---|---|---|---|
-| 1 | 정상 | Field 탭에서 Web 클릭 | Kiyomizu, Uji 2장. Field 줄에 Web 표시 | 예상과 같음 |
-| 2 | 정상 | Field 탭에서 Desktop 클릭 → Stack 탭에서 Oracle 클릭 | Nanzenji 1장 (Desktop이면서 Oracle) | 예상과 같음 |
-| 3 | 정상 | Sort에서 Newest 클릭 | Uji(진행 중), Zoshicho, Nanzenji, Kiyomizu, La Giralda, Montserrat 순서 | 예상과 같음 |
-| 4 | 정상 | Sort에서 Oldest 클릭 | La Giralda, Montserrat, Kiyomizu, Nanzenji, Zoshicho, Uji 순서(진행 중) | 예상과 같음 |
-| 5 | 경계 | Stack 탭에서 MySQL 클릭 | 카드 없이 "Nothing matches this filter." 표시 | 예상과 같음 |
-| 6 | 경계 | 첫 카드(La Giralda)를 눌러 연 뒤 ← 키 | 첫 장 유지, ‹ 버튼이 흐려짐 | 예상과 같음 |
-| 7 | 경계 | 마지막 카드(Uji)를 눌러 연 뒤 → 키 | 마지막 장 유지, › 버튼이 흐려짐 | 예상과 같음 |
-| 8 | 예외 | 콘솔에서 `itemFilter.toggle('field', 'Mobile')` 실행 | "field 에 허용되지 않은 값이다: Mobile" 오류. 이어서 `itemFilter.selected('field')` 실행 시 빈 배열 | 예상과 같음 |
-| 9 | 예외 | `project_data.js`에 `start: '2025-03'`, `end: '2025-01'`인 프로젝트를 추가하고 새로 고침 | 그 프로젝트만 빠지고 카드 6장 유지. 콘솔에 "end(2025-01) 가 start(2025-03) 보다 빠르다" 경고 | 예상과 같음 |
-| 10 | 상태 유지 | Field 탭에서 Web 클릭 → Stack 탭으로 전환 | 카드는 Kiyomizu, Uji 2장 그대로, Field 줄의 Web 유지 | 예상과 같음 |
-| 11 | 상태 유지 | 여러 필터와 정렬을 바꾼 뒤 Field·Stack 줄의 태그를 모두 × 로 해제하고 Sort를 Default로 | 처음과 같은 6장, 같은 순서. 콘솔의 `projectList.all().length` 는 6 | 예상과 같음 |
-| 12 | 확장 | `project_data.js`의 `TAG_OPTIONS`에 분야 Game, 기술 C#·Unity·TypeScript·React를 추가하고 Zoshicho, Uji 두 프로젝트를 등록 | 탭 상자에 새 버튼이 생기고, Field 탭의 Game을 누르면 Zoshicho 1장. 다른 파일 수정 없음 | 예상과 같음 |
+| 구분 | 요청 조건 | 예상 결과 | 실제 결과 |
+|---|---|---|---|
+| 정상1 | Field 탭에서 Web 클릭 | Kiyomizu, Uji 2장. Field 줄에 Web 표시 | 동일 |
+| 정상2 | Field 탭에서 Desktop 클릭 → Stack 탭에서 Oracle 클릭 | Nanzenji 1장 (Desktop이면서 Oracle) | 동일 |
+| 정상3 | Sort에서 Newest 클릭 | Uji(진행 중), Zoshicho, Nanzenji, Kiyomizu, La Giralda, Montserrat 순서 | 동일 |
+| 정상4 | Sort에서 Oldest 클릭 | La Giralda, Montserrat, Kiyomizu, Nanzenji, Zoshicho, Uji 순서 (진행 중인 Uji가 맨 뒤) | 동일 |
+| 경계1 | Stack 탭에서 MySQL 클릭 | 카드 없이 "Nothing matches this filter." 표시 | 동일 |
+| 경계2 | 첫 카드(La Giralda)를 눌러 연 뒤 ← 키 | 첫 장 유지, ‹ 버튼이 흐려짐 | 동일 |
+| 경계3 | 마지막 카드(Uji)를 눌러 연 뒤 → 키 | 마지막 장 유지, › 버튼이 흐려짐 | 동일 |
+| 예외1 | 콘솔에서 `itemFilter.toggle('field', 'Mobile')` 실행 | "field 에 허용되지 않은 값이다: Mobile" 오류. 이어서 `itemFilter.selected('field')` 실행 시 빈 배열 | 동일 |
+| 예외2 | `project_data.js`에 `start: '2025-03'`, `end: '2025-01'`인 프로젝트를 추가하고 새로 고침 | 그 프로젝트만 빠지고 카드 6장 유지. 콘솔에 "end(2025-01) 가 start(2025-03) 보다 빠르다" 경고 | 동일 |
+| 상태유지1 | Field 탭에서 Web 클릭 → Stack 탭으로 전환 | 카드는 Kiyomizu, Uji 2장 그대로, Field 줄의 Web 유지 | 동일 |
+| 상태유지2 | 여러 필터와 정렬을 바꾼 뒤 Field·Stack 줄의 태그를 모두 × 로 해제하고 Sort를 Default로 | 처음과 같은 6장, 같은 순서. 콘솔의 `projectList.all().length` 는 6 | 동일 |
+| 확장1 | `project_data.js`의 `TAG_OPTIONS`에 분야 Game, 기술 C#·Unity·TypeScript·React를 추가하고 Zoshicho, Uji 두 프로젝트를 등록 | 탭 상자에 새 버튼이 생기고, Field 탭의 Game을 누르면 Zoshicho 1장. 다른 파일 수정 없음 | 동일 |
 
 <br>
 
